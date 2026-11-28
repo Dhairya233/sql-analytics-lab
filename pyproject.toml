@@ -1,0 +1,32 @@
+[project]
+name = "sql-analytics-lab"
+version = "1.0.0"
+description = "Seven analytical SQL queries on a generated shop database, each verified against an independent Python computation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []          # standard library only (sqlite3)
+
+[tool.setuptools]
+packages = ["lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["lab"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+exclude_lines = ["pragma: no cover", "if __name__ == .__main__.:"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "BLE", "SIM"]
+ignore = ["SIM905"]
+per-file-ignores = { "scripts/*" = ["E501"], "tests/*" = ["E501", "C408", "B905"] }
